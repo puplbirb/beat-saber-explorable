@@ -26,7 +26,7 @@ function setup() {
 
   p0 = new Page(
     "An Introduction", 
-    "Beat Saber is a VR rhythm game where you cut bloqs (usually to the beat of the playing song). It was released in 2019 and has since become one of the most popular VR games. Though the game still recives a plentiful amount of updates, what really holds up the community is the modding scene. Custom songs, sabers, platforms, bloqs, camera systems and so much more have been created. \n But the best thing of all: leader board mods (I will specifically be talking about BeatLeader b/c their PP system is open source)."
+    "Beat Saber is a VR rhythm game where you cut bloqs (usually to the beat of the playing song). It was released in 2019 and has since become one of the most popular VR games. Though the game still recives a plentiful amount of updates, what really holds up the community is the modding scene. Custom songs, sabers, platforms, bloqs, camera systems and so much more have been created. \nBut the best thing of all: leader board mods (I will specifically be talking about BeatLeader b/c their PP system is open source)."
   );
   pages.push(p0);
 }
@@ -72,13 +72,12 @@ class Page {
       let testLine = currentLine + words[i] + " ";
       let testWidth = textWidth(testLine);
 
-      if (words[i].includes("\n")) {
-
-      }
-
-      if (testWidth > this.length && i > 0) {
+      if ((testWidth > this.length && i > 0) || words[i].includes("\n")) {
         lines.push(currentLine);
         currentLine = words[i] + " ";
+        if (words[i].includes("\n")) {
+          currentLine = currentLine.replace("\n", "");
+        }
       } else {
         currentLine = testLine;
       }
